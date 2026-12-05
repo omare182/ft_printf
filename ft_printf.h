@@ -5,8 +5,6 @@
 # include <stdlib.h>
 # include <stdarg.h>
 
-#include <stdio.h>
-
 int ft_printf(const char *, ...);
 int ft_processing(va_list list, int c);
 

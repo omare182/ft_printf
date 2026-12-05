@@ -7,20 +7,22 @@ int ft_processing(va_list list, int c)
     count = 0;
     if (c == 'c')
         count = ft_putchar(va_arg(list, int));
-    if (c == 's')
+    else if (c == 's')
         count = ft_putstr(va_arg(list, char *));
-    if (c == 'p')
+    else if (c == 'p')
         count = ft_prin_pointer_hex(va_arg(list, void *));
-    if (c == 'd' || c == 'i')
+    else if (c == 'd' || c == 'i')
         count = ft_putnbr(va_arg(list, int));
-    if (c == 'u')
+    else if (c == 'u')
         count = ft_putnbr_unis(va_arg(list, unsigned int));
-    if (c == 'x' || c == 'X')
+    else if (c == 'x' || c == 'X')
         count = ft_print_hex (va_arg(list, unsigned  int), c);
-    if (c == '%')
+    else if (c == '%')
+        count += write(1, "%", 1);
+    else
     {
-        write(1, "%", 1);
-        count++;
+        count += write(1, "%", 1);
+        count += write(1, &c, 1);
     }
     return (count);
 }
@@ -31,7 +33,10 @@ int ft_printf(const char * str, ...)
 
     i = 0;
     c = 0;
+ 
     va_list list;
+    if(!str)
+        return (-1);
     va_start(list, str);
     while(str[i])
     {
@@ -46,9 +51,4 @@ int ft_printf(const char * str, ...)
     }
     i += c;
     return (i);
-}
-int main()
-{
-    int i = ft_printf("%.p\n", NULL);
-    int a = printf("%.p\n", NULL);
 }
