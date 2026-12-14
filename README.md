@@ -10,7 +10,7 @@ The project introduces variadic functions, format string parsing, type handling,
 
 ### Supported conversions
 
-| Specifier | Description |
+| Specifier | Description | 
 | --- | --- |
 | `%c` | Single character |
 | `%s` | String |
