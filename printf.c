@@ -6,7 +6,7 @@
 /*   By: omel-kas <omel-kas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 21:24:43 by omel-kas          #+#    #+#             */
-/*   Updated: 2026/12/07 22:46:44 by omel-kas         ###   ########.fr       */
+/*   Updated: 2026/12/14 15:36:05 by omel-kas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,6 +60,8 @@ int	ft_printf(const char *str, ...)
 		}
 		else
 			c += write(1, &str[i], 1);
+		if (c == -1)
+			return (va_end(list), -1);
 		i++;
 	}
 	va_end(list);

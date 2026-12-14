@@ -6,7 +6,7 @@
 /*   By: omel-kas <omel-kas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 21:24:49 by omel-kas          #+#    #+#             */
-/*   Updated: 2026/12/07 22:50:30 by omel-kas         ###   ########.fr       */
+/*   Updated: 2026/12/10 22:12:05 by omel-kas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ int	ft_putchar(char c)
 int	ft_putstr(char *s)
 {
 	int	i;
-	int c;
+	int	c;
 
 	if (!s)
 		return (write(1, "(null)", 6));
@@ -28,7 +28,7 @@ int	ft_putstr(char *s)
 	while (s[i])
 	{
 		c = write(1, &s[i], 1);
-		if(c == -1)
+		if (c == -1)
 			return (-1);
 		i++;
 	}
@@ -38,7 +38,7 @@ int	ft_putstr(char *s)
 int	ft_putnbr(int n)
 {
 	int	count;
-	int x;
+	int	x;
 
 	count = 0;
 	if (n == -2147483648)
